@@ -1,28 +1,21 @@
 ---
+/**
+ * bb., resident. The mark "4a Gota": a drop-shaped body whose eyes are two letters b
+ * (Instrument Sans 600, self-hosted). Only the eyes move: the pupils drift and, now and
+ * then, blink. Plain HTML and CSS; the styles are in src/styles/global.css (.bb-mark).
+ * Everything scales with `size`.
+ */
+import '@fontsource/instrument-sans/latin-600.css';
 import { bb } from '../copy';
 interface Props { size?: number; caption?: boolean }
 const { size = 132, caption = true } = Astro.props;
 ---
-<figure class="inline-flex flex-col items-start gap-2">
-  <svg
-    width={size}
-    height={Math.round(size * 1.08)}
-    viewBox="0 0 120 130"
-    role="img"
-    aria-label={bb.alt}
-    fill="none"
-  >
-    <path
-      d="M60 8c27 0 48 22 48 51v29c0 21-13 34-34 34H46c-21 0-34-13-34-34V59C12 30 33 8 60 8Z"
-      fill="var(--color-paper)"
-      stroke="var(--color-ink)"
-      stroke-width="2.5"
-      stroke-linejoin="round"
-    />
-    <g class="bb-eyes" fill="var(--color-ink)">
-      <ellipse cx="46" cy="60" rx="4.6" ry="7.4" />
-      <ellipse cx="72" cy="60" rx="4.6" ry="7.4" />
-    </g>
-  </svg>
+<figure class="inline-flex flex-col items-start gap-3">
+  <span class="bb-mark" role="img" aria-label={bb.alt} style={`--bb-size:${size}px`}>
+    <span class="bb-eyes" aria-hidden="true">
+      <span class="bb-eye"><span class="bb-glyph">b</span><span class="bb-pupil"></span></span>
+      <span class="bb-eye"><span class="bb-glyph">b</span><span class="bb-pupil"></span></span>
+    </span>
+  </span>
   {caption && <figcaption class="micro">{bb.caption}</figcaption>}
 </figure>

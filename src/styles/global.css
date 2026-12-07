@@ -623,19 +623,70 @@
 
   /* ---------- bb., resident ---------- */
 
-  .bb-eyes {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: bb-blink 7s infinite;
+  /* The mark "4a Gota", as delivered. Its colours, gradient and soft shadow are its own:
+     the one place on the site where the paper-and-ink rules do not apply. */
+  .bb-mark {
+    --bb-size: 150px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--bb-size);
+    height: var(--bb-size);
+    font-size: calc(var(--bb-size) * 0.3867); /* eye height = 58 / 150 of the body */
+    background: linear-gradient(152deg, #5d6b3a 0%, #8a6a32 100%);
+    border-radius: 78% 22% 64% 36% / 40% 72% 28% 60%;
+    box-shadow: 0 0.24em 0.52em rgba(19, 38, 29, 0.2);
   }
-  @keyframes bb-blink {
+  .bb-mark .bb-eyes {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.035em;
+  }
+  .bb-mark .bb-eye {
+    position: relative;
+    display: inline-block;
+    width: 0.575em;
+    height: 1em;
+    transform-origin: 50% 60%;
+    animation: bbBlink 6.4s ease-in-out infinite;
+  }
+  .bb-mark .bb-glyph {
+    display: block;
+    font: 600 1em/1 'Instrument Sans', system-ui, sans-serif;
+    color: #faf6ee;
+    letter-spacing: 0;
+  }
+  .bb-mark .bb-pupil {
+    position: absolute;
+    left: 0.19em;
+    top: 0.545em;
+    width: 0.136em;
+    height: 0.136em;
+    border-radius: 50%;
+    background: #13261d;
+    animation: bbLook 5.6s ease-in-out infinite;
+  }
+  @keyframes bbBlink {
     0%,
-    94.5%,
+    92%,
     100% {
       transform: scaleY(1);
     }
-    96.5% {
+    95% {
       transform: scaleY(0.08);
+    }
+  }
+  @keyframes bbLook {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    30% {
+      transform: translateX(-11%);
+    }
+    60% {
+      transform: translateX(9%);
     }
   }
 

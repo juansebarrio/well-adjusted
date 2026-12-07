@@ -28,7 +28,7 @@ export const nav = [
 
 export const bb = {
   caption: 'fig. 1 — bb., resident',
-  alt: 'bb., a rounded figure with two eyes. It lives here.', // DRAFT
+  alt: 'bb., a drop-shaped figure whose eyes are two letters b. It lives here.', // DRAFT
 };
 
 export const home = {
