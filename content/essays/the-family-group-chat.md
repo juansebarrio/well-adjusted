@@ -36,7 +36,7 @@ Somewhere on the internet, a person is preparing to describe this interaction as
 
 ## The family has entered the group chat
 
-We live in a golden age of psychological vocabulary. People who once described their ex-partner as selfish now describe them as narcissistic. An unpleasant disagreement becomes gaslighting.[^2] An awkward conversation becomes emotional invalidation. Someone who fails to reply to a message may be avoidantly attached, emotionally unavailable, or engaged in a subtle campaign of manipulation. Psychology has furnished us with an impressive range of explanations for why other people are so difficult to live with; why are people people-ing damn it??[^3]
+We live in a golden age of psychological vocabulary. People who once described their ex-partner as selfish shits now describe them as narcissistic. An unpleasant disagreement becomes gaslighting.[^2] An awkward conversation becomes emotional invalidation. Someone who fails to reply to a message may be avoidantly attached, emotionally unavailable, or engaged in a subtle campaign of manipulation. Psychology has furnished us with an impressive range of explanations for why other people are so difficult to live with; why are people people-ing damn it??[^3]
 
 <figure class="exhibit"><img src="/essays/the-family-group-chat/image22.png" alt="" loading="lazy"><figcaption>Exhibit C</figcaption></figure>
 
@@ -82,7 +82,7 @@ A woman who has spent decades being told that her value lies in caring for her c
 
 ## The therapy-speak problem
 
-There is something peculiarly satisfying about finding a psychological term that explains another person's behaviour. It transforms confusion into certainty and gives the speaker a position from which to interpret everybody else. Your father is avoidant, your mother is narcissistic, your sister is emotionally dysregulated, and your ex is a gaslighter. You, naturally, are healing. The terminology creates a convenient asymmetry: other people have pathologies, while we have insights.[^11]
+There is something peculiarly satisfying about finding a psychological term that explains another person's behaviour. It transforms confusion into certainty and gives the speaker a position from which to interpret everybody else. Your father is avoidant, your mother is narcissistic, your sister is emotionally dysregulated, and your ex is a gaslighter. You, of course, are healing. The terminology creates a convenient asymmetry: other people have pathologies, while we have insights.[^11]
 
 I think this is one of the more seductive features of therapy-speak. It lets us occupy the position of the person who understands, and understanding can become a form of power. If I can explain your behaviour through a psychological framework, I may no longer feel obliged to take your explanation of yourself seriously. You are not disagreeing with me; you are projecting. You are not upset; you are triggered. You do not have a different perspective; you are engaging in a defence mechanism. Perhaps. Or maybe I am wrong, a possibility that deserves considerably more attention than it usually receives.
 
@@ -106,7 +106,7 @@ Sometimes the answer will be no. Some relationships are abusive, some people rep
 
 ## The mother remains undiagnosed
 
-I should clarify that mothers are not a psychological category. Neither are fathers, although I suspect an investigation into their emotional repertoires could keep this Institute occupied for several decades. Nor are North African, Mediterranean, or so-called collectivist families interchangeable. No particular family structure is inherently loving, dysfunctional, oppressive, or healthy. The point is not to defend the family against psychology, but to defend psychological complexity against the temptation to explain everything too quickly and too easily.
+I should clarify that mothers are not a psychological category. Neither are fathers, although I suspect an investigation into their emotional repertoires could keep this Institute occupied for a very long time. Nor are North African, Mediterranean, or so-called collectivist families interchangeable. No particular family structure is inherently loving, dysfunctional, oppressive, or healthy. The point is not to defend the family against psychology, but to defend psychological complexity against the temptation to explain everything too quickly and too easily.
 
 <figure class="exhibit"><img src="/essays/the-family-group-chat/image18.png" alt="" loading="lazy"><figcaption>Exhibit J</figcaption></figure>
 
@@ -114,7 +114,7 @@ A useful psychological framework should help us see both the genuine harms famil
 
 As for the original telephone exchange, I cannot give a definitive assessment. Further information is required. The mother has declined to participate in the study, on the grounds that the researcher has not eaten what they consider an actual meal and should call back later after they've eaten.[^14]
 
---- The Institute for Being Well Adjusted, bb.
+The Institute for Being Well Adjusted, bb.
 
 Subjects: the entire family. Diagnostic authority: none. Dinner: getting cold.
 

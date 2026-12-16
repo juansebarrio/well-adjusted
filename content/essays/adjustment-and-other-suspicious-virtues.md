@@ -36,13 +36,13 @@ Historically, what counted as normal or healthy behaviour was not always disting
 
 The vocabulary has improved, thank God.
 
-The expectations are less certain.
+The expectations are less certain, though.
 
 Today we have an entire industry devoted to helping people become better at tolerating their circumstances. We learn breathing exercises to survive unreasonable workplaces. We practise gratitude when we cannot afford rent. We are told to develop resilience in response to increasingly precarious lives.
 
-There is nothing inherently wrong with breathing, gratitude, or resilience. I recommend breathing quite strongly.
+There is nothing inherently wrong with breathing, gratitude, or resilience. I recommend breathing; keep breathing.
 
-But I wonder when we decided that the appropriate response to every difficult situation was to become psychologically better equipped to endure it.
+But I wonder when we decided that the appropriate response to every difficult situation was to become psychologically “better equipped” to endure it.
 
 At what point does coping become compliance?
 
@@ -80,7 +80,7 @@ The difficulty is knowing the difference.
 
 Freud's account of the human psyche was considerably messier than contemporary wellness culture tends to allow. People were contradictory, driven by desires they did not understand, and capable of sabotaging the very things they claimed to want.
 
-He was wrong about plenty, but I appreciate his lack of optimism about our capacity for coherence. We are messy.
+He was wrong about *plenty,* but I appreciate his lack of optimism about our capacity for coherence. We are messy.
 
 There is something reassuring about a psychological tradition that begins with the assumption that human beings are, at best, rather complicated.
 
