@@ -29,3 +29,35 @@ export const typo = (text: string | undefined) =>
     .replace(/"/g, '”')
     .replace(/(^|[\s(\[])'/g, '$1‘')
     .replace(/'/g, '’');
+
+/**
+ * Decides how a form URL is shown, by its host.
+ *   tally.so                  → 'embed': the form sits in the page, in an iframe.
+ *   docs.google.com/forms     → 'link', tidied: no `usp` parameter, and a plain /viewform path.
+ *   anything else             → 'link', untouched.
+ * An empty or unusable value (not an http or https URL) gives null: the page shows its notice instead.
+ */
+export function resolveForm(raw: string): { kind: 'embed' | 'link'; url: string; google: boolean } | null {
+  if (!raw) return null;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+
+  const host = url.hostname.toLowerCase();
+  if (host === 'tally.so' || host.endsWith('.tally.so')) return { kind: 'embed', url: url.href, google: false };
+
+  if (host === 'docs.google.com' && url.pathname.startsWith('/forms')) {
+    url.searchParams.delete('usp');
+    url.hash = '';
+    // .../viewform, however the link was copied (/viewform, /viewform/, /edit).
+    url.pathname = url.pathname.replace(/\/(viewform|edit)?\/?$/, '') + '/viewform';
+    return { kind: 'link', url: url.href, google: true };
+  }
+
+  // forms.gle is Google's short link for a form: left as it is, but it is still a Google Form.
+  return { kind: 'link', url: url.href, google: host === 'forms.gle' };
+}

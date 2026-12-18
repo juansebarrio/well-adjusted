@@ -111,7 +111,7 @@ order: 2
 Un proyecto `coming` muestra "Opens when it opens." y nada más, tenga o no texto en el archivo.
 Para abrirlo: cambiar a `status: live`, agregar `blurb` y `cta`, y escribir el cuerpo en Markdown.
 
-El formulario de Tally y la nota sobre la dirección postal están atados a `the-letter-office`
+El formulario de inscripción y la nota sobre la dirección postal están atados a `the-letter-office`
 (`src/pages/projects/[slug].astro`). Si otro proyecto necesita formulario, se agrega ahí.
 
 ## About y home
@@ -132,11 +132,18 @@ Todas son opcionales: si falta una, su bloque muestra un aviso en mono en vez de
 | `SUBSTACK_URL` | Raíz de la publicación. El enrolment abre `{SUBSTACK_URL}/subscribe?email=…` | `https://algo.substack.com` |
 | `INSTAGRAM_URL` | Link del pie | `https://instagram.com/…` |
 | `CONTACT_EMAIL` | Mail en `/say-hello` | `hola@…` |
-| `TALLY_LETTER_OFFICE_URL` | Formulario de The Letter Office | `https://tally.so/r/abc123` |
+| `LETTER_OFFICE_FORM_URL` | Formulario de The Letter Office. Cualquier URL de formulario | `https://docs.google.com/forms/d/e/…/viewform` |
 | `TALLY_CONTACT_URL` | Formulario de `/say-hello` | `https://tally.so/r/def456` |
 | `PLAUSIBLE_SRC` | Script de Plausible. Solo se carga en producción | `https://plausible.io/js/script.js` |
 
 Son valores de build: después de cambiarlos hay que redeployar.
+
+`LETTER_OFFICE_FORM_URL` decide sola cómo se muestra el formulario, según el dominio:
+
+- **Google Forms** (`docs.google.com/forms`): un panel con el botón "Open the form →", que abre el formulario en una pestaña nueva. La URL se limpia sola: se quita `usp` y queda en `/viewform`.
+- **Tally** (`tally.so`): el formulario va incrustado en la página.
+- **Cualquier otra URL**: el mismo panel con botón, sin tocar la URL.
+- **Vacía o inválida**: aviso en óxido y ningún botón.
 
 Dos constantes en `src/config.ts`:
 
@@ -160,11 +167,11 @@ Goals a crear a mano en Plausible → Site settings → Goals → Add goal → C
 | `enrol_click` | `page` | Se envía el formulario de enrolment |
 | `project_open` | `slug` | Click en una tarjeta de proyecto |
 | `essay_open` | `slug`, `destination` (hoy siempre `site`) | Click en un ensayo, desde el índice o desde la home |
-| `letter_office_signup` | ninguna | Tally avisa que el formulario de The Letter Office se envió |
+| `letter_office_signup` | `source` (`letter-office`) | Click en "Open the form" de The Letter Office. Si el formulario es de Tally, cuando Tally avisa que se envió |
 | `contact_open` | ninguna | Click en el mail de `/say-hello` |
 
 Para ver las propiedades en el panel hay que darlas de alta en Site settings → Custom properties:
-`page`, `slug`, `destination`. Ningún evento lleva contenido, mails ni direcciones.
+`page`, `slug`, `destination`, `source`. Ningún evento lleva contenido, mails ni direcciones.
 
 ## Borradores
 
@@ -182,7 +189,7 @@ Vercel, proyecto `well-adjusted`. `main` es producción y despliega solo; cada r
 Hoy el apex `welladjustedbb.com` apunta al proyecto de bb. El día del lanzamiento:
 
 1. Cargar las variables de entorno de producción en el proyecto `well-adjusted` y redeployar `main`.
-2. Revisar la URL de producción `*.vercel.app` de punta a punta: enrolment, los dos formularios de Tally, el mail.
+2. Revisar la URL de producción `*.vercel.app` de punta a punta: enrolment, el formulario de The Letter Office, el de contacto, el mail.
 3. En el proyecto **bb** de Vercel → Settings → Domains: quitar `welladjustedbb.com` (y `www`, si está).
    No tocar `bb.welladjustedbb.com`, que ya está configurado ahí y es donde queda bb.
 4. En el proyecto **well-adjusted** → Settings → Domains: agregar `welladjustedbb.com` y `www.welladjustedbb.com`

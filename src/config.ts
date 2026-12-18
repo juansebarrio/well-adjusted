@@ -23,8 +23,9 @@ export const ENROLMENT_MODE: 'custom' | 'embed' = 'custom';
 export const SUBSTACK_URL = clean(process.env.SUBSTACK_URL ?? import.meta.env.SUBSTACK_URL);
 export const INSTAGRAM_URL = clean(process.env.INSTAGRAM_URL ?? import.meta.env.INSTAGRAM_URL);
 export const CONTACT_EMAIL = clean(process.env.CONTACT_EMAIL ?? import.meta.env.CONTACT_EMAIL);
-export const TALLY_LETTER_OFFICE_URL = clean(
-  process.env.TALLY_LETTER_OFFICE_URL ?? import.meta.env.TALLY_LETTER_OFFICE_URL,
+/** The Letter Office sign-up form. Any form URL: a Google Form, a Tally form, anything with a link. */
+export const LETTER_OFFICE_FORM_URL = clean(
+  process.env.LETTER_OFFICE_FORM_URL ?? import.meta.env.LETTER_OFFICE_FORM_URL,
 );
 export const TALLY_CONTACT_URL = clean(
   process.env.TALLY_CONTACT_URL ?? import.meta.env.TALLY_CONTACT_URL,

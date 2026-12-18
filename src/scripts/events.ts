@@ -1,7 +1,7 @@
 /**
  * Plausible custom events. No content, no addresses: only names and slugs.
  *   enrol_click {page} · project_open {slug} · essay_open {slug, destination}
- *   letter_office_signup · contact_open
+ *   letter_office_signup {source} · contact_open
  * Markup opts in with data-event="name" and optional data-props='{"k":"v"}'.
  * Outside production there is no Plausible script and these calls do nothing.
  */
@@ -29,6 +29,8 @@ document.addEventListener('submit', (event) => {
 window.addEventListener('message', (event) => {
   if (typeof event.data !== 'string' || !event.data.includes('Tally.FormSubmitted')) return;
   for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe[data-tally-event]')) {
-    if (frame.contentWindow === event.source && frame.dataset.tallyEvent) send(frame.dataset.tallyEvent);
+    if (frame.contentWindow === event.source && frame.dataset.tallyEvent) {
+      send(frame.dataset.tallyEvent, { props: { source: 'letter-office' } });
+    }
   }
 });

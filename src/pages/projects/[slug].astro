@@ -1,11 +1,11 @@
 ---
-import { typo } from '../../lib';
+import { typo, resolveForm } from '../../lib';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TallyEmbed from '../../components/TallyEmbed.astro';
 import { projects as copy, letterOffice } from '../../copy';
-import { TALLY_LETTER_OFFICE_URL } from '../../config';
+import { LETTER_OFFICE_FORM_URL } from '../../config';
 
 export async function getStaticPaths() {
   const all = await getCollection('projects', ({ data }) => data.page);
@@ -20,6 +20,7 @@ const blurb = typo(project.data.blurb);
 const live = status === 'live';
 const { Content } = await render(project);
 const isLetterOffice = project.id === 'the-letter-office';
+const form = isLetterOffice ? resolveForm(LETTER_OFFICE_FORM_URL) : null;
 ---
 <Base title={title} description={live && blurb ? blurb : `${title}. ${copy.comingLine}`}>
   <article class="shell mt-12 sm:mt-16">
@@ -53,21 +54,35 @@ const isLetterOffice = project.id === 'the-letter-office';
       live && isLetterOffice && (
         <div class="sheet mt-12 sm:mt-14">
           <div class="sheet-body">
-            {TALLY_LETTER_OFFICE_URL && <section class="panel" aria-labelledby="signup-title">
-              <p class="label">{letterOffice.signupField}</p>
-              <h2 id="signup-title" class="mt-2 text-[clamp(1.75rem,5vw,2.5rem)]">{letterOffice.signupHeading}</h2>
-              <div class="mt-4">
-                <TallyEmbed
-                  url={TALLY_LETTER_OFFICE_URL}
-                  title={letterOffice.formTitle}
-                  height={620}
-                  event="letter_office_signup"
-                />
-              </div>
-            </section>}
-            {!TALLY_LETTER_OFFICE_URL && (
-              <div class="border-t border-blue pt-4">
+            {form?.kind === 'link' && (
+              <section class="panel" aria-labelledby="signup-title">
+                <h2 id="signup-title" class="label">{letterOffice.field}</h2>
+                <p class="lede mt-2 max-w-[30em]">{letterOffice.line}</p>
+                <p class="mt-5">
+                  <a
+                    class="btn"
+                    href={form.url}
+                    target="_blank"
+                    rel="noopener"
+                    data-event="letter_office_signup"
+                    data-props={JSON.stringify({ source: 'letter-office' })}
+                  >{letterOffice.button} →<span class="sr-only"> ({letterOffice.newTab})</span></a>
+                </p>
+                <p class="micro mt-4">{form.google ? letterOffice.microGoogle : letterOffice.microOther}</p>
+              </section>
+            )}
+            {form?.kind === 'embed' && (
+              <section class="panel" aria-labelledby="signup-title">
                 <p class="label">{letterOffice.signupField}</p>
+                <h2 id="signup-title" class="mt-2 text-[clamp(1.75rem,5vw,2.5rem)]">{letterOffice.signupHeading}</h2>
+                <div class="mt-4">
+                  <TallyEmbed url={form.url} title={letterOffice.formTitle} height={620} event="letter_office_signup" />
+                </div>
+              </section>
+            )}
+            {!form && (
+              <div class="border-t border-blue pt-4">
+                <p class="label">{letterOffice.field}</p>
                 <p class="notice mt-1">{letterOffice.unset}</p>
               </div>
             )}
