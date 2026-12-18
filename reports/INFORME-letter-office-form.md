@@ -27,7 +27,7 @@ Ejemplos de normalización probados:
 
 ## Lo que falta para verlo andando
 
-**Falta la URL del Google Form.** `LETTER_OFFICE_FORM_URL` no está cargada en Vercel, así que el preview de esta rama muestra el aviso, no el botón. Las capturas del panel están hechas con una URL de ejemplo.
+**Falta cargar la variable en Vercel.** La URL del Google Form ya está (la mandó la clienta el 17/12): `https://docs.google.com/forms/d/e/1FAIpQLSdyFmRQ2hBMma-t4lexQsawtT_vpc81t7WGsQ9OARX3iCk4XQ/viewform`. Mientras `LETTER_OFFICE_FORM_URL` no esté cargada, el sitio muestra el aviso, no el botón. Un build local con esa URL arma el botón con ese mismo link. Las capturas del panel están hechas con una URL de ejemplo.
 
 Para activarlo:
 
