@@ -92,13 +92,21 @@ export const projects = {
 };
 
 export const letterOffice = {
+  /** The sign-up block when the form opens in a new tab (a Google Form, or any other link). */
+  field: 'Field 02 — The Letter Office · Enrolment',
+  line: 'Give the office a name and somewhere letters can find you.',
+  button: 'Open the form',
+  newTab: 'opens in a new tab',
+  microGoogle: 'Opens a Google Form. The office reads it; nobody else does.',
+  microOther: 'Opens the form in a new tab. The office reads it; nobody else does.', // DRAFT — used when the form is not a Google Form
+  /** The sign-up block when the form is a Tally form, embedded in the page. */
   signupField: 'Field 02 — The Letter Office',
   signupHeading: 'Put your name down', // DRAFT
   formTitle: 'The Letter Office sign-up form',
   addressLabel: 'Re: your postal address',
   addressNote:
     'It is used to send you letters and for nothing else. It is held by the form provider, not on this site. It is not sold, shared or admired. Write and ask, and it is removed.', // DRAFT — confirm against how addresses are really handled
-  unset: 'Notice: the sign-up form is not connected yet (TALLY_LETTER_OFFICE_URL).',
+  unset: 'Notice: the office has no form yet (LETTER_OFFICE_FORM_URL).',
 };
 
 export const read = {
