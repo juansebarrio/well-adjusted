@@ -27,9 +27,15 @@ Ejemplos de normalización probados:
 
 ## Lo que falta para verlo andando
 
-**No tengo la URL del Google Form.** La variable no está cargada en Vercel, así que el preview y producción muestran el aviso, no el botón. Las capturas del panel están hechas con una URL de ejemplo.
+**Falta la URL del Google Form.** `LETTER_OFFICE_FORM_URL` no está cargada en Vercel, así que el preview de esta rama muestra el aviso, no el botón. Las capturas del panel están hechas con una URL de ejemplo.
 
-Para activarlo: cargar `LETTER_OFFICE_FORM_URL` en Vercel (Production y Preview) y redeployar.
+Para activarlo:
+
+1. Cargar `LETTER_OFFICE_FORM_URL` en Vercel (Production y Preview) con la URL completa, con `https://` adelante. Sin el `https://` el sitio la toma como inválida y muestra el aviso.
+2. Redeployar: es un valor de build.
+3. Si en Vercel quedó cargada `TALLY_LETTER_OFFICE_URL`, ya no se lee y se puede borrar.
+
+Producción hoy corre `main`, que todavía lee el nombre viejo. Al mergear este PR, producción pasa a leer `LETTER_OFFICE_FORM_URL`; si para entonces no está cargada, la página pública muestra el aviso.
 
 ## Verificación
 
@@ -40,10 +46,27 @@ Para activarlo: cargar `LETTER_OFFICE_FORM_URL` en Vercel (Production y Preview)
 
 ## A tener en cuenta
 
-- **El evento cambió de significado.** Con Tally se disparaba cuando el formulario se enviaba. Con Google Forms se dispara al hacer click en el botón: cuenta gente que abrió el formulario, no inscripciones. Google no avisa cuando alguien termina.
+- **El evento cambió de significado.** Con Tally se disparaba cuando el formulario se enviaba. Con Google Forms se dispara al hacer click en el botón: cuenta gente que abrió el formulario, no inscripciones. Google no avisa cuando alguien termina. El número real de inscripciones es la cantidad de respuestas en el Google Form. Si en Plausible el goal ya existe con datos de antes, los números de un lado y del otro de este cambio no se pueden comparar.
+- **Qué clicks cuenta.** Click normal y Enter con el teclado. No cuenta el click del medio ni "abrir en pestaña nueva" desde el menú contextual, así que el número queda apenas por debajo de las aperturas reales.
 - **Propiedad nueva en Plausible**: hay que dar de alta `source` como custom property para verla en el panel.
 - **Texto de la página.** El paso 1 dice "You fill in the form below." Con el botón el formulario ya no está abajo sino en otra pestaña. No lo toqué porque es copy.
 - **La nota sobre la dirección postal** sigue diciendo que la guarda "the form provider". Ahora es Google; conviene que la clienta confirme el texto.
+
+## Revisión del 18 de diciembre
+
+Revisión del PR sobre el commit `c9e10f2`, que está al día con `main`.
+
+- **Preview** (`well-adjusted-git-feat-letter-off-1e7f38-juansebarrios-projects.vercel.app/projects/the-letter-office`): deploy listo, responde 200. Muestra el label "Field 02 — The Letter Office · Enrolment" y el aviso "Notice: the office has no form yet (LETTER_OFFICE_FORM_URL)."; no hay botón. Confirma que la variable no está cargada para Preview.
+- **Variables en Vercel**: no se pudieron listar desde acá (la cuenta conectada no tiene permiso para leerlas), así que Production queda sin confirmar. Se ve en Vercel → well-adjusted → Settings → Environment Variables.
+- **Build local con una URL de ejemplo**, modo producción y un script que hace de Plausible, a 390 y 1440: sin scroll horizontal; el botón abre `…/viewform` sin `usp` en pestaña nueva, la página original no navega y la pestaña nueva no tiene acceso a la original; sale `letter_office_signup` con `{source: "letter-office"}`, una sola vez por click.
+- `astro check`: 0 errores. No queda ninguna referencia a `TALLY_LETTER_OFFICE_URL` fuera de este informe.
+- **Sigue sin probar**: el formulario real (no hay URL) y la llegada del evento al panel real de Plausible.
+
+Casos raros de la normalización, ninguno bloquea:
+
+- Una URL sin `https://` adelante se trata como inválida: aviso, sin botón.
+- Un link de Google Forms que termina en `/formResponse` o `/preview` queda mal armado (`…/preview/viewform`). El link normal de "Enviar" termina en `/viewform` y anda bien.
+- Un link de edición (`/forms/d/ID/edit`) se convierte en `/forms/d/ID/viewform`, que solo abre si el formulario está publicado y acepta respuestas.
 
 ## Capturas
 
