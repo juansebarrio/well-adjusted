@@ -19,17 +19,17 @@ Requiere Node 22.23.4 o superior.
 | Ensayos | `content/essays/*.md` |
 | Imágenes de los ensayos (exhibits) | `public/essays/<slug>/` |
 | Proyectos (specimens) | `content/projects/*.md` |
-| About (`/the-thinking`) | `content/pages/about.md` |
-| Líneas de la home (lede, pregunta, lema, nombre del instituto) | `content/pages/home.md` |
+| About (`/about`) | `content/pages/about.md` |
+| Líneas de la home (lede, párrafo, línea en mono, byline, lema, nombre del instituto) | `content/pages/home.md` |
 | Todo el resto del texto de interfaz | `src/copy.ts` (los borradores llevan `// DRAFT`) |
 | Variables y constantes | `src/config.ts` |
 | Colores, tipografía, componentes visuales | `src/styles/global.css` |
 
-El nombre del archivo es el slug de la URL: `content/essays/mi-ensayo.md` → `/read-something/mi-ensayo`.
+El nombre del archivo es el slug de la URL: `content/essays/mi-ensayo.md` → `/essays/mi-ensayo`.
 
 ## Agregar un ensayo
 
-Un archivo nuevo en `content/essays/`. Cada ensayo se publica completo en `/read-something/[slug]`
+Un archivo nuevo en `content/essays/`. Cada ensayo se publica completo en `/essays/[slug]`
 y aparece en el índice y en la home (los tres primeros por `order`).
 
 ```md
@@ -93,7 +93,6 @@ Un archivo nuevo en `content/projects/`.
 ---
 title: Dinner With Strangers
 status: coming
-ref: Specimen 02
 order: 2
 ---
 ```
@@ -101,39 +100,42 @@ order: 2
 | Campo | Obligatorio | Qué es |
 | --- | --- | --- |
 | `title` | sí | Nombre |
-| `status` | sí | `live` o `coming` |
-| `ref` | sí | La etiqueta en mono: `Specimen 02` |
-| `blurb` | no | Una o dos frases. Solo se muestra si está `live` |
-| `cta` | no | Texto del link de la tarjeta. Solo si está `live` |
+| `status` | sí | `live` = se muestra. `coming` = oculto en todo el sitio hasta que esté listo |
+| `blurb` | no | La descripción de una línea. Sale en la tarjeta (home y `/projects`), como bajada de la página y como descripción para buscadores |
+| `cta` | no | Texto del link de la tarjeta |
 | `order` | no | Orden en la grilla. Los tres primeros salen en la home |
-| `page` | no | `false` = aparece en la grilla pero todavía no tiene página |
+| `page` | no | `false` = aparece en la grilla pero no tiene página propia |
 
-Un proyecto `coming` muestra "Opens when it opens." y nada más, tenga o no texto en el archivo.
-Para abrirlo: cambiar a `status: live`, agregar `blurb` y `cta`, y escribir el cuerpo en Markdown.
+Un proyecto `coming` no aparece en la home, ni en `/projects`, ni tiene página, ni entra al sitemap.
+Para publicarlo: cambiar a `status: live`, agregar `blurb` y `cta`, y escribir el cuerpo en Markdown.
+Si el proyecto es Dinner With Strangers o The Unsent Letters Archive, además hay que borrar su línea de `redirects`
+en `vercel.json`: mientras están ocultos, sus direcciones viejas llevan a `/projects`.
 
-El formulario de inscripción y la nota sobre la dirección postal están atados a `the-letter-office`
-(`src/pages/projects/[slug].astro`). Si otro proyecto necesita formulario, se agrega ahí.
+El panel de inscripción, la nota sobre la dirección postal y la página `/projects/the-letter-office/thanks`
+están atados a `the-letter-office` (`src/pages/projects/[slug].astro`). Si otro proyecto necesita formulario, se agrega ahí.
+
+`/projects/the-letter-office/thanks` es la página de llegada después del pago. No está enlazada, lleva `noindex` y no entra al sitemap.
 
 ## About y home
 
-`content/pages/about.md` es la página `/the-thinking` (título "About"). `portrait` es la imagen que va al costado.
+`content/pages/about.md` es la página `/about`. `portrait` es la imagen que va al costado.
 La última línea en cursiva del texto no se repite: la página cierra con esa frase en mono (`about.closing` en `src/copy.ts`).
 
-`content/pages/home.md` tiene cuatro líneas de la home: `lede`, `question`, `motto` e `institute_name`.
+`content/pages/home.md` tiene las líneas de la home: `lede`, `intro` (el párrafo), `run_by` (la línea en mono), `byline`, `motto` e `institute_name`.
+La tagline está en `src/copy.ts` (`site.tagline` y `site.taglineMarked`), porque también la usa la imagen para compartir.
 El nombre del instituto también sale en el pie de todas las páginas.
 
 ## Variables de entorno
 
 Se cargan en Vercel → Settings → Environment Variables (y en `.env` para local; ver `.env.example`).
-Todas son opcionales: si falta una, su bloque muestra un aviso en mono en vez de romperse.
+Todas son opcionales: si falta una, su bloque muestra un aviso en mono en vez de romperse (salvo `CONTACT_EMAIL`, que simplemente no muestra nada).
 
 | Variable | Para qué | Ejemplo |
 | --- | --- | --- |
 | `SUBSTACK_URL` | Raíz de la publicación. El enrolment abre `{SUBSTACK_URL}/subscribe?email=…` | `https://algo.substack.com` |
 | `INSTAGRAM_URL` | Link del pie | `https://instagram.com/…` |
-| `CONTACT_EMAIL` | Mail en `/say-hello` | `hola@…` |
+| `CONTACT_EMAIL` | Mail en `/say-hello`. Sin esta variable la página no muestra ninguna dirección ni aviso | `hola@…` |
 | `LETTER_OFFICE_FORM_URL` | Formulario de The Letter Office. Cualquier URL de formulario | `https://docs.google.com/forms/d/e/…/viewform` |
-| `TALLY_CONTACT_URL` | Formulario de `/say-hello` | `https://tally.so/r/def456` |
 | `PLAUSIBLE_SRC` | Script de Plausible. Solo se carga en producción | `https://plausible.io/js/script.js` |
 
 Son valores de build: después de cambiarlos hay que redeployar.
@@ -183,23 +185,31 @@ Los previews además sirven un `robots.txt` que bloquea todo. Producción lo abr
 ## Deploy
 
 Vercel, proyecto `well-adjusted`. `main` es producción y despliega solo; cada rama y cada PR tienen su preview.
+El dominio es `welladjustedbb.com`.
 
-## Plan de lanzamiento
+## Redirects
 
-Hoy el apex `welladjustedbb.com` apunta al proyecto de bb. El día del lanzamiento:
+Están en `vercel.json`, que responde antes de servir cualquier archivo. Toda dirección que cambie necesita el suyo.
 
-1. Cargar las variables de entorno de producción en el proyecto `well-adjusted` y redeployar `main`.
-2. Revisar la URL de producción `*.vercel.app` de punta a punta: enrolment, el formulario de The Letter Office, el de contacto, el mail.
-3. En el proyecto **bb** de Vercel → Settings → Domains: quitar `welladjustedbb.com` (y `www`, si está).
-   No tocar `bb.welladjustedbb.com`, que ya está configurado ahí y es donde queda bb.
-4. En el proyecto **well-adjusted** → Settings → Domains: agregar `welladjustedbb.com` y `www.welladjustedbb.com`
-   (www redirigiendo al apex). El DNS no cambia: el dominio ya apunta a Vercel.
-5. Comprobar: `welladjustedbb.com` muestra este sitio, `bb.welladjustedbb.com` sigue mostrando bb,
-   `/robots.txt` dice `Allow`, `/sitemap-index.xml` responde, y entra una visita en Plausible.
-6. Crear los goals de Plausible de la tabla de arriba.
-7. Si en el sitio viejo había URLs enlazadas desde afuera, agregarlas como redirects en `vercel.json` hacia `bb.welladjustedbb.com`.
+| Desde | Hacia | Código |
+| --- | --- | --- |
+| `/the-thinking` | `/about` | 301 |
+| `/read-something` | `/essays` | 301 |
+| `/read-something/:slug` | `/essays/:slug` | 301 |
+| `/projects/dinner-with-strangers` | `/projects` | 302, mientras el proyecto esté oculto |
+| `/projects/the-unsent-letters-archive` | `/projects` | 302, mientras el proyecto esté oculto |
 
-Los pasos 3 y 4 son los únicos con corte, y es de segundos. Para volver atrás se hace el camino inverso.
+Los tres primeros también están en `astro.config.mjs`, para que anden en local (`npm run dev` y `npm run preview`).
+Ahí no devuelven 301: son páginas que redirigen solas.
+
+## Lanzamiento
+
+El sitio está publicado en `welladjustedbb.com` desde diciembre de 2026. bb quedó en `bb.welladjustedbb.com`, en su propio proyecto de Vercel.
+
+Pendiente después del lanzamiento:
+
+1. Cargar en Vercel las variables de entorno que falten y redeployar `main`.
+2. Crear los goals de Plausible de la tabla de arriba.
 
 ## Capturas
 
