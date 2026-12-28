@@ -42,7 +42,7 @@ Los tres primeros también están en `astro.config.mjs` para que anden en local.
 
 ## Cosas a mirar antes de dar por cerrado
 
-- **Say hello puede quedar sin ninguna forma de contacto.** Sin `CONTACT_EMAIL` la página muestra el título "Write to the Institute…" y nada más. No puedo ver las variables de Vercel desde acá; si no está cargada, hay que cargarla. Además, el bloque de dirección de The Letter Office dice "Email me and I'll delete it."
+- **Say hello depende de `CONTACT_EMAIL`.** Sin la variable la página muestra el título "Write to the Institute…" y ninguna forma de contacto. En producción está cargada y el mail se ve como link; conviene no borrarla, porque el bloque de dirección de The Letter Office dice "Email me and I'll delete it."
 - **El precio.** La página ahora dice "$25 for the year". El formulario es un Google Form, que no cobra: el pago y el destino a `/thanks` los configura la clienta.
 - **Botón "Enrol me" y la línea "Opens Substack…"** no cambiaron; no estaban en la lista.
 - **Imagen OG en redes.** Las plataformas guardan la imagen vieja en caché por un tiempo. Un link ya compartido puede seguir mostrando "No one gets along." hasta que la refresquen.
@@ -53,7 +53,12 @@ Los tres primeros también están en `astro.config.mjs` para que anden en local.
 - **Sitemap**: las nueve rutas nuevas, ninguna vieja, sin `/thanks`.
 - **Lighthouse móvil en la home** (build de producción, local): 100 en performance, accesibilidad, best practices y SEO.
 - **Textos viejos**: ninguna página publicada contiene "read-something", "the-thinking", "Specimen", "resident", "No one gets along" ni "Field 03".
-- **Redirects**: en local las tres rutas viejas llevan a las nuevas. Los códigos 301 reales se comprueban sobre el deploy de Vercel; el resultado está en el PR.
+- **Redirects, comprobados en `welladjustedbb.com` después del merge** (28 de diciembre):
+  - `/the-thinking` → 301 a `/about`
+  - `/read-something` → 301 a `/essays`
+  - `/read-something/the-serial-migrant`, `/adjustment-and-other-suspicious-virtues` y `/the-family-group-chat` → 301 a su `/essays/…`
+  - `/projects/dinner-with-strangers` y `/projects/the-unsent-letters-archive` → 302 a `/projects`
+- **En producción** responden 200 la home, `/about`, `/essays`, `/essays/the-serial-migrant`, `/projects`, `/projects/the-letter-office`, `/projects/the-letter-office/thanks` (con `noindex`), `/say-hello`, el sitemap y `og.png`.
 
 ## Capturas
 
