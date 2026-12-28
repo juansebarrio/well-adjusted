@@ -3,6 +3,13 @@
   "framework": "astro",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/the-thinking", "destination": "/about", "statusCode": 301 },
+    { "source": "/read-something", "destination": "/essays", "statusCode": 301 },
+    { "source": "/read-something/:slug", "destination": "/essays/:slug", "statusCode": 301 },
+    { "source": "/projects/dinner-with-strangers", "destination": "/projects", "statusCode": 302 },
+    { "source": "/projects/the-unsent-letters-archive", "destination": "/projects", "statusCode": 302 }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",

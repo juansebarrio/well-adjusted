@@ -22,7 +22,7 @@ const essays = await getEssays();
           {
             essays.map((entry) => {
               const title = typo(entry.data.title);
-              const href = `/read-something/${entry.id}`;
+              const href = `/essays/${entry.id}`;
               const event = { 'data-event': 'essay_open', 'data-props': JSON.stringify({ slug: entry.id, destination: 'site' }) };
               return (
                 <li class="border-t border-blue py-6">
