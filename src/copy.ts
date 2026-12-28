@@ -13,21 +13,22 @@ export const site = {
   mastheadLead: MASTHEAD_LOWERCASE ? 'well adjusted,' : 'Well adjusted,',
   mastheadMark: 'bb.',
   tagline: 'Think Fairuz meets Freud.',
-  taglineMarked: 'No one gets along.',
-  // The home lede, the question, the motto and the institute's name come from content/pages/home.md.
-  description:
-    'An institute of one, investigating psychology, culture, identity, and the general weirdness of being human.',
+  /** The second sentence carries the lime marker, on the home page and in the share image. */
+  taglineMarked: 'Somebody has to translate.',
+  // The rest of the home's opening lines come from content/pages/home.md.
+  /** The default description for search engines and link previews: the home lede. */
+  description: 'Essays, letters, dinners with strangers and other experiments in being a person.',
 };
 
 export const nav = [
-  { href: '/the-thinking', label: 'About' },
-  { href: '/projects', label: 'Take part' }, // DRAFT
-  { href: '/read-something', label: 'Read something' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/essays', label: 'Essays' },
   { href: '/say-hello', label: 'Say hello' },
 ];
 
 export const bb = {
-  caption: 'fig. 1 — bb., resident',
+  caption: 'fig. 1 — bb., intern.',
   alt: 'bb., a drop-shaped figure whose eyes are two letters b. It lives here.', // DRAFT
 };
 
@@ -44,12 +45,12 @@ export const home = {
     { field: 'Peer review', value: 'the neighbour' },
   ],
   stamp: 'Received',
-  specimensLabel: 'Specimens 01–03',
-  specimensLede: 'Things the Institute runs, or intends to.', // DRAFT
-  specimensAll: 'See the full register',
-  readLabel: 'Read something',
-  readLede: 'Three pieces, filed in order.', // DRAFT
-  readAll: 'See the index',
+  projectsLabel: 'Projects',
+  projectsLede: 'Things the Institute runs, or intends to.', // DRAFT
+  projectsAll: 'All projects',
+  essaysLabel: 'Essays',
+  essaysLede: 'Latest essays.',
+  essaysAll: 'All essays',
   closing: 'This notice was not approved. It was, however, printed.',
   notes: [
     'She was not asked. She reviews regardless.', // DRAFT
@@ -59,8 +60,8 @@ export const home = {
 
 export const enrolment = {
   field: 'Field 01 — Enrolment',
-  heading: 'Enrol in the journal', // DRAFT
-  lede: 'Essays from the Institute, sent by post that is not really post.', // DRAFT
+  heading: 'Get new essays by email',
+  lede: 'New essays, straight to your inbox.',
   placeholder: 'your@address, bb.',
   inputLabel: 'Your email address',
   consent: 'I understand this is a newsletter, not a diagnosis.',
@@ -71,7 +72,7 @@ export const enrolment = {
   unset: 'Notice: the enrolment desk is not connected yet (SUBSTACK_URL).',
 };
 
-/** /the-thinking. Title, deck, text and image come from content/pages/about.md. */
+/** /about. Title, deck, text and image come from content/pages/about.md. */
 export const about = {
   /** Printed in mono at the foot of the page. */
   closing: 'Research ongoing. Conclusions provisional.',
@@ -81,31 +82,30 @@ export const about = {
 
 export const projects = {
   title: 'Projects',
-  description: 'Specimens kept by the Institute: one open, the rest opening when they open.', // DRAFT
   formRef: 'Register WA-3/P',
-  heading: 'The register of specimens', // DRAFT
-  lede: 'Each project is an experiment in being a person near other people. Results vary.', // DRAFT
+  heading: 'Projects',
+  /** The intro of /projects, also its description for search engines. */
+  lede: 'Experiments in new ways to connect: writing to, eating with, and thinking alongside other people. Some are live. Some are coming.',
   live: 'Live',
-  coming: 'Coming',
-  comingLine: 'Opens when it opens.',
-  back: 'Back to the register',
+  back: 'All projects',
 };
 
 export const letterOffice = {
-  /** The sign-up block when the form opens in a new tab (a Google Form, or any other link). */
-  field: 'Field 02 — The Letter Office · Enrolment',
-  line: 'Give the office a name and somewhere letters can find you.',
+  /** The sign-up panel. */
+  signup: 'Sign up',
   button: 'Open the form',
   newTab: 'opens in a new tab',
-  microGoogle: 'Opens a Google Form. The office reads it; nobody else does.',
-  microOther: 'Opens the form in a new tab. The office reads it; nobody else does.', // DRAFT — used when the form is not a Google Form
-  /** The sign-up block when the form is a Tally form, embedded in the page. */
-  signupField: 'Field 02 — The Letter Office',
-  signupHeading: 'Put your name down', // DRAFT
+  microGoogle: 'Opens a Google Form.',
+  microOther: 'Opens the form in a new tab.', // DRAFT — used when the form is not a Google Form
+  /** Name of the embedded form for screen readers, when the form is a Tally form. */
   formTitle: 'The Letter Office sign-up form',
-  addressLabel: 'Re: your postal address',
+  addressLabel: 'About your address',
   addressNote:
-    'It is used to send you letters and for nothing else. It is held by the form provider, not on this site. It is not sold, shared or admired. Write and ask, and it is removed.', // DRAFT — confirm against how addresses are really handled
+    'It\u2019s used only to send you letters. It\u2019s stored by Google Forms, not on this site, and it\u2019s never sold or shared. Email me and I\u2019ll delete it.',
+  /** /projects/the-letter-office/thanks, where the payment page sends people back. */
+  thanksTitle: 'Received.',
+  thanksLine: 'You\u2019re on the list. The first letter goes out with the next batch.',
+  thanksButton: 'Back to the site',
   unset: 'Notice: the office has no form yet (LETTER_OFFICE_FORM_URL).',
 };
 
@@ -134,14 +134,10 @@ export const hello = {
   description: 'How to reach the Institute. It reads everything.', // DRAFT
   formRef: 'Form WA-9/H',
   line: 'Write to the Institute. It reads everything, and answers most of it.', // DRAFT
+  /** Shown only when CONTACT_EMAIL is set. Without it the page shows no address and no notice. */
   emailLabel: 'Direct line',
   emailMicro: 'Goes to a person. The only one.', // DRAFT
-  formField: 'Field 03 — Correspondence',
-  formTitle: 'The correspondence form',
-  formMicro: 'Or use the form. Same desk, different drawer.', // DRAFT
   hours: 'Reply times: variable. Complaints: welcome, filed.', // DRAFT
-  unsetEmail: 'Notice: no address on file yet (CONTACT_EMAIL).',
-  unsetForm: 'Notice: the correspondence form is not connected yet (TALLY_CONTACT_URL).',
 };
 
 export const notFound = {

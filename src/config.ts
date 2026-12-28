@@ -27,9 +27,6 @@ export const CONTACT_EMAIL = clean(process.env.CONTACT_EMAIL ?? import.meta.env.
 export const LETTER_OFFICE_FORM_URL = clean(
   process.env.LETTER_OFFICE_FORM_URL ?? import.meta.env.LETTER_OFFICE_FORM_URL,
 );
-export const TALLY_CONTACT_URL = clean(
-  process.env.TALLY_CONTACT_URL ?? import.meta.env.TALLY_CONTACT_URL,
-);
 export const PLAUSIBLE_SRC = clean(process.env.PLAUSIBLE_SRC ?? import.meta.env.PLAUSIBLE_SRC);
 
 /** True only on the Vercel production deployment (the apex domain). */

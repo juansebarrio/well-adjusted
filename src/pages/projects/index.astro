@@ -1,12 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SpecimenCard from '../../components/SpecimenCard.astro';
 import { projects as copy } from '../../copy';
+import { getProjects } from '../../lib';
 
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Only live projects. One with status: coming stays hidden until it is ready.
+const all = await getProjects();
 ---
-<Base title={copy.title} description={copy.description}>
+<Base title={copy.title} description={copy.lede}>
   <div class="shell mt-12 sm:mt-16">
     <div class="sheet">
       <p class="label sheet-margin wide:pt-3">{copy.formRef}</p>

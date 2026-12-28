@@ -30,17 +30,19 @@ const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/projects' }),
   schema: z.object({
     title: z.string(),
+    /** live → shown. coming → hidden everywhere until it is ready; switch it to live to publish it. */
     status: z.enum(['live', 'coming']),
-    ref: z.string(),
+    /** Not shown any more. Kept so the files do not need editing. */
+    ref: z.string().optional(),
     blurb: z.string().optional(),
     cta: z.string().optional(),
     order: z.number().default(100),
-    /** false → listed in the register, but no page of its own yet. */
+    /** false → listed on /projects, but no page of its own yet. */
     page: z.boolean().default(true),
   }),
 });
 
-/** about.md is the /the-thinking page. home.md holds the home page's own lines. */
+/** about.md is the /about page. home.md holds the home page's own lines. */
 const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/pages' }),
   schema: z.object({
@@ -52,7 +54,9 @@ const pages = defineCollection({
     portrait: z.string().optional(),
     // home.md
     lede: z.string().optional(),
-    question: z.string().optional(),
+    intro: z.string().optional(),
+    run_by: z.string().optional(),
+    byline: z.string().optional(),
     motto: z.string().optional(),
     institute_name: z.string().optional(),
   }),

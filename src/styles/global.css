@@ -215,11 +215,11 @@
     letter-spacing: -0.02em;
   }
 
-  /* The institute's question, under the home lede. */
-  .question {
+  /* The byline, under the home's opening lines. */
+  .byline {
     font-style: italic;
-    font-size: clamp(1.125rem, 2.6vw, 1.3125rem);
-    line-height: 1.4;
+    font-size: 1.125rem;
+    line-height: 1.45;
   }
 
   /* ---------- Buttons and fields ---------- */

@@ -15,11 +15,11 @@ export const essayLabel = (entry: CollectionEntry<'essays'>) => `${entry.data.ki
 export async function getHome() {
   const entry = await getEntry('pages', 'home');
   if (!entry) throw new Error('content/pages/home.md is missing');
-  const { lede, question, motto, institute_name } = entry.data;
-  if (!lede || !question || !motto || !institute_name) {
-    throw new Error('content/pages/home.md needs lede, question, motto and institute_name');
+  const { lede, intro, run_by, byline, motto, institute_name } = entry.data;
+  if (!lede || !intro || !run_by || !byline || !motto || !institute_name) {
+    throw new Error('content/pages/home.md needs lede, intro, run_by, byline, motto and institute_name');
   }
-  return { lede, question, motto, instituteName: institute_name };
+  return { lede, intro, runBy: run_by, byline, motto, instituteName: institute_name };
 }
 
 /** Typographic quotes and apostrophes for text typed with straight ones. */
@@ -60,4 +60,10 @@ export function resolveForm(raw: string): { kind: 'embed' | 'link'; url: string;
 
   // forms.gle is Google's short link for a form: left as it is, but it is still a Google Form.
   return { kind: 'link', url: url.href, google: host === 'forms.gle' };
+}
+
+/** The projects people can see: only the live ones, in order. A project with status: coming stays hidden. */
+export async function getProjects() {
+  const live = await getCollection('projects', ({ data }) => data.status === 'live');
+  return live.sort((a, b) => a.data.order - b.data.order);
 }

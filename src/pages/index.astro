@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Bb from '../components/Bb.astro';
 import Stamp from '../components/Stamp.astro';
@@ -8,11 +7,11 @@ import SpecimenCard from '../components/SpecimenCard.astro';
 import NoteRef from '../components/NoteRef.astro';
 import Notes from '../components/Notes.astro';
 import { home, site } from '../copy';
-import { getEssays, essayLabel, getHome, typo } from '../lib';
+import { getEssays, getHome, getProjects, typo } from '../lib';
 
-const specimens = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const projects = (await getProjects()).slice(0, 3);
 const essays = (await getEssays()).slice(0, 3);
-const { lede, question, motto, instituteName } = await getHome();
+const { lede, intro, runBy, byline, motto, instituteName } = await getHome();
 ---
 <Base title={home.title} home>
   <div class="shell">
@@ -31,7 +30,9 @@ const { lede, question, motto, instituteName } = await getHome();
       </p>
       <div class="measure [grid-area:what]">
         <p class="lede">{lede}</p>
-        <p class="question mt-4">{question}</p>
+        <p class="intro mt-5">{typo(intro)}</p>
+        <p class="mono mt-5">{typo(runBy)}</p>
+        <p class="byline mt-3">{typo(byline)}</p>
       </div>
 
       <div class="[grid-area:filed]" data-notes-column>
@@ -65,34 +66,37 @@ const { lede, question, motto, instituteName } = await getHome();
       </div>
     </div>
 
-    <section class="mt-14 sm:mt-16" aria-labelledby="specimens-title">
-      <div class="sheet">
-        <h2 id="specimens-title" class="label sheet-margin">{home.specimensLabel}</h2>
-        <p class="sheet-body lede" data-notes-column>
-          <NoteRef n={2}>{home.specimensLede}</NoteRef>
-        </p>
-      </div>
-      <ul class="mt-6 grid gap-x-10 sm:grid-cols-3">
-        {specimens.map((project) => <li><SpecimenCard project={project} /></li>)}
-      </ul>
-      <p class="mt-4"><a class="arrow-link" href="/projects">{home.specimensAll} →</a></p>
-    </section>
+    {
+      projects.length > 0 && (
+        <section class="mt-14 sm:mt-16" aria-labelledby="projects-title">
+          <div class="sheet">
+            <h2 id="projects-title" class="label sheet-margin">{home.projectsLabel}</h2>
+            <p class="sheet-body lede" data-notes-column>
+              <NoteRef n={2}>{home.projectsLede}</NoteRef>
+            </p>
+          </div>
+          <ul class="mt-6 grid gap-x-10 sm:grid-cols-3">
+            {projects.map((project) => <li><SpecimenCard project={project} /></li>)}
+          </ul>
+          <p class="mt-4"><a class="arrow-link" href="/projects">{home.projectsAll} →</a></p>
+        </section>
+      )
+    }
 
     {
       essays.length > 0 && (
-        <section class="mt-14 sm:mt-16" aria-labelledby="read-title">
+        <section class="mt-14 sm:mt-16" aria-labelledby="essays-title">
           <div class="sheet">
-            <h2 id="read-title" class="label sheet-margin">{home.readLabel}</h2>
-            <p class="sheet-body lede">{home.readLede}</p>
+            <h2 id="essays-title" class="label sheet-margin">{home.essaysLabel}</h2>
+            <p class="sheet-body lede">{home.essaysLede}</p>
           </div>
           <ul class="mt-6 grid gap-x-10 sm:grid-cols-3">
             {essays.map((entry) => {
-              const href = `/read-something/${entry.id}`;
+              const href = `/essays/${entry.id}`;
               const props = JSON.stringify({ slug: entry.id, destination: 'site' });
               return (
                 <li>
                   <article class="specimen">
-                    <p class="label">{essayLabel(entry)}</p>
                     <h3 class="specimen-title">
                       <a href={href} data-event="essay_open" data-props={props}>{typo(entry.data.title)}</a>
                     </h3>
@@ -102,7 +106,7 @@ const { lede, question, motto, instituteName } = await getHome();
               );
             })}
           </ul>
-          <p class="mt-4"><a class="arrow-link" href="/read-something">{home.readAll} →</a></p>
+          <p class="mt-4"><a class="arrow-link" href="/essays">{home.essaysAll} →</a></p>
         </section>
       )
     }
@@ -114,6 +118,12 @@ const { lede, question, motto, instituteName } = await getHome();
 </Base>
 
 <style>
+  /* The paragraph under the lede: body text, at reading size. */
+  .intro {
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    max-width: 33em;
+  }
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

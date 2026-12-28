@@ -1,0 +1,19 @@
+---
+/**
+ * Where the payment page sends people once they have paid for The Letter Office.
+ * Not linked from the site, kept out of search engines and out of the sitemap.
+ */
+import Base from '../../../layouts/Base.astro';
+import { letterOffice } from '../../../copy';
+---
+<Base title={letterOffice.thanksTitle} description={letterOffice.thanksLine} noindex>
+  <article class="shell mt-12 sm:mt-16">
+    <div class="sheet">
+      <div class="sheet-body">
+        <h1 class="display">{letterOffice.thanksTitle}</h1>
+        <p class="lede mt-5">{letterOffice.thanksLine}</p>
+        <p class="mt-10"><a class="btn" href="/">{letterOffice.thanksButton} →</a></p>
+      </div>
+    </div>
+  </article>
+</Base>
